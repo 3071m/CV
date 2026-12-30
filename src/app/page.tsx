@@ -14,7 +14,7 @@ export default function Home() {
         {/* Header / Nav */}
         <header className="flex items-center justify-between border-b border-cyan-950/80 pb-6">
           <a href="#" className="font-mono text-sm font-semibold tracking-tight text-cyan-100">
-            dev.portfolio
+            nonpong.dev
           </a>
           <nav className="flex items-center gap-5 text-xs text-slate-400">
             <a href="#projects" className="transition hover:text-cyan-300">
@@ -25,6 +25,9 @@ export default function Home() {
             </a>
             <a href="#stack" className="transition hover:text-cyan-300">
               Stack
+            </a>
+            <a href="#education" className="transition hover:text-cyan-300">
+              Education
             </a>
             <a href="#contact" className="transition hover:text-cyan-300">
               Contact
@@ -41,8 +44,11 @@ export default function Home() {
             </div>
 
             <h1 className="mt-6 text-3xl font-semibold leading-tight tracking-tight text-slate-50 sm:text-5xl">
-              Practical AI automation &amp; web solutions built to scale.
+              Nonpong Yukaew
             </h1>
+            <p className="mt-2 text-lg font-medium text-cyan-300 sm:text-xl">
+              Practical AI automation &amp; web solutions built to scale.
+            </p>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
               2+ years building n8n workflows and automated systems across AI Agents,
@@ -136,19 +142,57 @@ export default function Home() {
             <div className="rounded-2xl border border-cyan-900/50 bg-[#061526]/60 p-5">
               <h3 className="text-sm font-semibold text-cyan-50">Web &amp; Backend</h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                React, Next.js 16, Express.js, Laravel Framework, Python, Go (Chi), Astro, Vue 3, TypeScript
+                React, Next.js 16, Express.js, Laravel Framework, Python, Go (Chi), Astro, Vue 3, TypeScript, HTML, C++, C#, Java
               </p>
             </div>
             <div className="rounded-2xl border border-cyan-900/50 bg-[#061526]/60 p-5">
               <h3 className="text-sm font-semibold text-cyan-50">Data &amp; Infrastructure</h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                MySQL, PostgreSQL, Supabase, Docker, Linux, Caddy, Railway, REST API Integration
+                MySQL, PostgreSQL, Supabase, Docker, Linux, Caddy, Railway, RapidMiner, REST API Integration
               </p>
             </div>
             <div className="rounded-2xl border border-cyan-900/50 bg-[#061526]/60 p-5">
               <h3 className="text-sm font-semibold text-cyan-50">IoT &amp; Connected Systems</h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                MQTT, Node-RED, Wokwi, IoT Prototyping &amp; Sensor-to-Cloud Automation
+                MQTT, Node-RED, Arduino, Wokwi, Unity, IoT Prototyping &amp; Sensor-to-Cloud Automation
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Education */}
+        <section id="education" className="border-t border-cyan-950/80 py-16">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-cyan-400/80">
+            Background
+          </p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50">
+            Education
+          </h2>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+            <div className="rounded-2xl border border-cyan-900/50 bg-[#061526]/60 p-5">
+              <span className="font-mono text-[11px] text-cyan-400">2021 – 2025</span>
+              <h3 className="mt-1 text-base font-semibold text-cyan-50">
+                Sripatum University
+              </h3>
+              <p className="mt-1 text-xs text-slate-300">
+                Faculty of Information Technology
+              </p>
+              <p className="mt-2 font-mono text-[11px] text-slate-400">
+                GPA: 2.71
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-cyan-900/50 bg-[#061526]/60 p-5">
+              <span className="font-mono text-[11px] text-cyan-400">2018 – 2021</span>
+              <h3 className="mt-1 text-base font-semibold text-cyan-50">
+                Charansanitwong College
+              </h3>
+              <p className="mt-1 text-xs text-slate-300">
+                Computer Graphics Department
+              </p>
+              <p className="mt-2 font-mono text-[11px] text-slate-400">
+                GPA: 3.16
               </p>
             </div>
           </div>

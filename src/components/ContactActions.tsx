@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const EMAIL = "hello@example.com";
+const EMAIL = "nonpongyukaew@gmail.com";
 
 export default function ContactActions() {
   const [copied, setCopied] = useState(false);
@@ -27,12 +27,24 @@ export default function ContactActions() {
       >
         GitHub ↗
       </a>
+      <a
+        href={`mailto:${EMAIL}`}
+        className="rounded-full border border-cyan-900/80 bg-[#061526]/60 px-4 py-2 text-cyan-100 transition hover:border-cyan-500/50 hover:text-white"
+      >
+        {EMAIL}
+      </a>
+      <a
+        href="tel:0917086519"
+        className="rounded-full border border-cyan-900/80 bg-[#061526]/60 px-4 py-2 text-cyan-100 transition hover:border-cyan-500/50 hover:text-white"
+      >
+        091-708-6519
+      </a>
       <button
         type="button"
         onClick={handleCopy}
         className="cursor-pointer rounded-full border border-cyan-500/30 bg-cyan-950/50 px-4 py-2 font-medium text-cyan-200 transition hover:border-cyan-400/60 hover:bg-cyan-900/50 hover:text-white"
       >
-        {copied ? "Copied Email ✓" : "Copy Email"}
+        {copied ? "Copied ✓" : "Copy Email"}
       </button>
     </div>
   );

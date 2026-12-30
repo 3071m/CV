@@ -13,9 +13,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dev Portfolio — AI Automation & Software Solutions",
+  title: "Nonpong Yukaew — AI Automation & Software Solutions",
   description:
-    "AI Automation & Software Solutions Developer with 2+ years of experience building n8n workflows, AI agents, API integrations, chatbots, OCR, databases, and web applications.",
+    "Portfolio of Nonpong Yukaew — AI Automation & Software Solutions Developer with 2+ years of experience in n8n workflows, AI agents, API integrations, chatbots, OCR, databases, and web applications.",
 };
 
 export default function RootLayout({
