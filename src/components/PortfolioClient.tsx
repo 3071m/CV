@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/LanguageContext";
+import { PROJECTS_TH, UI_TEXT } from "@/data/i18n";
 import { CATEGORIES, PROJECTS, type ProjectCategory, type ProjectItem } from "@/data/projects";
 
 const STATUS_STYLES: Record<string, string> = {
@@ -11,8 +13,17 @@ const STATUS_STYLES: Record<string, string> = {
 };
 
 export default function PortfolioClient() {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].projects;
   const [active, setActive] = useState<"all" | ProjectCategory>("all");
   const [selected, setSelected] = useState<ProjectItem | null>(null);
+
+  const localize = (p: ProjectItem) => {
+    if (lang === "th" && PROJECTS_TH[p.id]) {
+      return { ...p, ...PROJECTS_TH[p.id] };
+    }
+    return p;
+  };
 
   useEffect(() => {
     if (!selected) return;
@@ -33,13 +44,13 @@ export default function PortfolioClient() {
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-cyan-400/80">
-            Selected Work
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50">
-            Featured Projects
+            {t.title}
           </h2>
           <p className="mt-1 text-xs text-slate-400">
-            Click any card to inspect architecture highlights and full stack.
+            {t.hint}
           </p>
         </div>
 
@@ -57,7 +68,7 @@ export default function PortfolioClient() {
                     : "border-cyan-900/70 bg-[#061526]/60 text-slate-300 hover:border-cyan-500/50 hover:text-cyan-100"
                 }`}
               >
-                {cat.label}
+                {t.categories[cat.key]}
               </button>
             );
           })}
@@ -66,7 +77,8 @@ export default function PortfolioClient() {
 
       {/* Bento Grid */}
       <div className="mt-8 grid gap-4 md:grid-cols-6">
-        {filtered.map((project, index) => {
+        {filtered.map((rawProject, index) => {
+          const project = localize(rawProject);
           const isFeatured = active === "all" && project.featured;
           const spanClass = isFeatured
             ? "md:col-span-3 md:min-h-[240px]"
@@ -133,7 +145,7 @@ export default function PortfolioClient() {
                   )}
                 </div>
                 <span className="shrink-0 text-xs font-medium text-cyan-400 transition group-hover:translate-x-0.5">
-                  Details →
+                  {t.details}
                 </span>
               </div>
             </button>
@@ -180,46 +192,46 @@ export default function PortfolioClient() {
               id="project-modal-title"
               className="mt-3 text-2xl font-semibold tracking-tight text-slate-50"
             >
-              {selected.title}
+              {localize(selected).title}
             </h3>
             <p className="mt-1 font-mono text-xs text-cyan-300">
-              {selected.subtitle} — {selected.impact}
+              {localize(selected).subtitle} — {localize(selected).impact}
             </p>
 
             <p className="mt-4 text-sm leading-relaxed text-slate-300">
-              {selected.description}
+              {localize(selected).description}
             </p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-cyan-950/80 bg-[#04101f]/80 p-3">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-rose-300/90">
-                  Problem
+                  {t.problem}
                 </p>
                 <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
-                  {selected.problem}
+                  {localize(selected).problem}
                 </p>
               </div>
               <div className="rounded-xl border border-cyan-950/80 bg-[#04101f]/80 p-3">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
-                  Solution
+                  {t.solution}
                 </p>
                 <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
-                  {selected.solution}
+                  {localize(selected).solution}
                 </p>
               </div>
               <div className="rounded-xl border border-cyan-950/80 bg-[#04101f]/80 p-3">
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
-                  Outcome
+                  {t.outcome}
                 </p>
                 <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
-                  {selected.outcome}
+                  {localize(selected).outcome}
                 </p>
               </div>
             </div>
 
             <div className="mt-5">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-cyan-400/80">
-                Key Highlights
+                {t.highlights}
               </h4>
               <ul className="mt-2.5 space-y-2 text-xs text-slate-300">
                 {selected.highlights.map((item) => (
@@ -233,7 +245,7 @@ export default function PortfolioClient() {
 
             <div className="mt-6 border-t border-cyan-950/80 pt-4">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-cyan-400/80">
-                Tech Stack
+                {t.stack}
               </h4>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {selected.stack.map((tech) => (

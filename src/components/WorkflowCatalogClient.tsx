@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLanguage } from "@/components/LanguageContext";
+import { UI_TEXT, WORKFLOW_CATEGORY_TH } from "@/data/i18n";
 import { N8N_LIBRARY, type WorkflowBlueprint } from "@/data/projects";
 
 interface SelectedWorkflow extends WorkflowBlueprint {
@@ -8,6 +10,8 @@ interface SelectedWorkflow extends WorkflowBlueprint {
 }
 
 export default function WorkflowCatalogClient() {
+  const { lang } = useLanguage();
+  const t = UI_TEXT[lang].workflows;
   const [openCategory, setOpenCategory] = useState<string>(N8N_LIBRARY[0].category);
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<SelectedWorkflow | null>(null);
@@ -42,13 +46,13 @@ export default function WorkflowCatalogClient() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-medium uppercase tracking-[0.2em] text-cyan-400/80">
-            n8n Automation Catalog
+            {t.eyebrow}
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50">
-            33 Audited Workflow Blueprints
+            {t.title}
           </h2>
           <p className="mt-1 text-xs text-slate-400">
-            Click any workflow to inspect its step-by-step execution flow.
+            {t.hint}
           </p>
         </div>
 
@@ -56,7 +60,7 @@ export default function WorkflowCatalogClient() {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search workflows or tools..."
+          placeholder={t.searchPlaceholder}
           className="w-full rounded-full border border-cyan-900/70 bg-[#061526]/70 px-4 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none sm:w-64"
         />
       </div>
@@ -86,7 +90,9 @@ export default function WorkflowCatalogClient() {
                     </span>
                   </div>
                   <p className="mt-1 text-xs text-slate-400">
-                    {group.description}
+                    {lang === "th"
+                      ? WORKFLOW_CATEGORY_TH[group.category] ?? group.description
+                      : group.description}
                   </p>
                 </div>
                 <span className="shrink-0 text-sm text-cyan-400">
@@ -115,7 +121,7 @@ export default function WorkflowCatalogClient() {
                               </h4>
                             </div>
                             <span className="shrink-0 text-[10px] font-medium text-cyan-400/80 opacity-80 transition group-hover:translate-x-0.5 group-hover:opacity-100">
-                              Flow →
+                              {t.flowBtn}
                             </span>
                           </div>
                           <p className="mt-1.5 pl-3.5 text-[11px] leading-relaxed text-slate-400">
@@ -143,7 +149,7 @@ export default function WorkflowCatalogClient() {
 
         {filteredGroups.length === 0 && (
           <p className="py-6 text-center text-xs text-slate-500">
-            No workflows match &ldquo;{query}&rdquo;.
+            {t.emptyPrefix} &ldquo;{query}&rdquo;.
           </p>
         )}
       </div>
@@ -171,7 +177,7 @@ export default function WorkflowCatalogClient() {
             </button>
 
             <span className="text-[11px] font-medium uppercase tracking-wider text-cyan-400/85">
-              {selected.category} · n8n Blueprint
+              {selected.category} · {t.modalLabel}
             </span>
 
             <h3
@@ -187,7 +193,7 @@ export default function WorkflowCatalogClient() {
 
             <div className="mt-5">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-cyan-400/80">
-                How It Works (Step-by-Step)
+                {t.stepsTitle}
               </h4>
               <ol className="mt-3 space-y-2.5">
                 {selected.steps.map((step, idx) => (
