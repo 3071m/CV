@@ -14,6 +14,9 @@ export default function Home() {
             <a href="#projects" className="transition hover:text-zinc-100">
               Projects
             </a>
+            <a href="#workflows" className="transition hover:text-zinc-100">
+              Workflows
+            </a>
             <a href="#stack" className="transition hover:text-zinc-100">
               Stack
             </a>
@@ -31,12 +34,12 @@ export default function Home() {
           </div>
 
           <h1 className="mt-6 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
-            สร้างเว็บไซต์, ระบบ CRM, AI Tools และ Automation ที่ใช้งานได้จริง
+            Building production websites, CRM platforms, AI tools, and automation pipelines.
           </h1>
 
           <p className="mt-5 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-            รวมผลงานด้านการพัฒนา Full-Stack Web Applications ด้วย Next.js / Go / Python
-            ควบคู่กับการเชื่อมต่อ AI และ Workflow Automation บน n8n เพื่อลดงานซ้ำและเพิ่มความเร็วให้ธุรกิจ
+            A curated showcase of full-stack web applications built with Next.js, Go, and Python,
+            paired with AI integrations and n8n workflow automation designed to eliminate manual work.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
@@ -44,13 +47,13 @@ export default function Home() {
               href="#projects"
               className="rounded-full bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-950 transition hover:bg-white"
             >
-              ดูผลงานทั้งหมด
+              View Projects
             </a>
             <a
               href="#contact"
               className="rounded-full border border-zinc-800 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white"
             >
-              ติดต่อพูดคุย
+              Get in Touch
             </a>
           </div>
         </section>
@@ -114,7 +117,7 @@ export default function Home() {
             Capabilities
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-100">
-            เทคโนโลยีหลักที่ใช้
+            Core Tech Stack
           </h2>
 
           <div className="mt-8 grid gap-5 sm:grid-cols-3">
@@ -145,12 +148,9 @@ export default function Home() {
           className="flex flex-col items-start justify-between gap-4 border-t border-zinc-800/80 pt-10 pb-6 sm:flex-row sm:items-center"
         >
           <div>
-            <h2 className="text-lg font-semibold text-white">ติดต่อ</h2>
+            <h2 className="text-lg font-semibold text-white">Contact</h2>
             <p className="mt-1 text-xs text-zinc-400">
-              แก้ไขลิงก์ GitHub / อีเมล / LINE ของคุณได้ที่{" "}
-              <code className="rounded bg-zinc-800 px-1.5 py-0.5 text-zinc-300">
-                src/app/page.tsx
-              </code>
+              Open for software engineering, AI tooling, and workflow automation projects.
             </p>
           </div>
 

@@ -26,7 +26,7 @@ export default function PortfolioClient() {
             Selected Work
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-100">
-            ผลงานที่พัฒนาจริง
+            Featured Projects
           </h2>
         </div>
 

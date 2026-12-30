@@ -15,7 +15,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Dev Portfolio — Full-Stack, AI & n8n Automation",
   description:
-    "รวมผลงานเว็บไซต์ ระบบ CRM, AI Tools และ n8n Automation ที่พัฒนาขึ้นจริง",
+    "Curated showcase of production websites, CRM platforms, AI tools, and n8n automation workflows.",
 };
 
 export default function RootLayout({
@@ -24,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth">
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} bg-zinc-950 font-sans antialiased`}
       >

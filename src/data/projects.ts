@@ -14,7 +14,7 @@ export interface ProjectItem {
 }
 
 export const CATEGORIES: { key: "all" | ProjectCategory; label: string }[] = [
-  { key: "all", label: "ทั้งหมด" },
+  { key: "all", label: "All" },
   { key: "web", label: "Websites" },
   { key: "crm-ai", label: "CRM & AI" },
   { key: "tools", label: "Dev Tools" },
@@ -30,11 +30,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "CRM & AI",
     status: "Production",
     description:
-      "ระบบบริหารจัดการงานวีซ่าและลูกค้าระดับองค์กร ครบตั้งแต่ Staff Workspace, Customer Portal, ระบบเอกสาร, นัดหมาย, ใบแจ้งหนี้ ไปจนถึง WhatsApp Cloud API และ AI Assistant",
+      "End-to-end enterprise management system for visa consultation and immigration workflows, featuring a Staff Workspace, Customer Portal, document management, invoicing, WhatsApp Cloud API, and an AI assistant.",
     highlights: [
       "Staff Workspace (2FA, Leads, Applications, Finance)",
-      "Customer Portal ติดตามสถานะและอัปโหลดเอกสารด้วยตัวเอง",
-      "WhatsApp Cloud API webhook + Groq AI คัดกรอง lead อัตโนมัติ",
+      "Self-service Customer Portal for status tracking and document uploads",
+      "WhatsApp Cloud API webhooks with Groq AI lead qualification",
     ],
     stack: ["Node.js", "Express", "TypeScript", "React 18", "Ant Design", "PostgreSQL", "Docker"],
     year: "2026",
@@ -47,11 +47,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "CRM & AI",
     status: "Production",
     description:
-      "ระบบ CRM รุ่นใหม่ที่ออกแบบเน้นความเร็วและเสถียรภาพ ใช้ Go API คู่กับ Astro/Vue 3 SSR และฐานข้อมูล Supabase PostgreSQL บน Railway",
+      "Next-generation CRM engineered for speed and reliability, pairing a Go REST API with an Astro/Vue 3 SSR frontend and Supabase PostgreSQL deployed on Railway.",
     highlights: [
-      "Go 1.27 Chi REST API โครงสร้างคลีนและตอบสนองเร็ว",
-      "Astro + Vue 3 SSR พร้อม Caddy 2 Reverse Proxy",
-      "Deployment อัตโนมัติบน Railway + Supabase Postgres",
+      "Clean, low-latency Go 1.27 Chi REST API",
+      "Astro + Vue 3 SSR behind a Caddy 2 reverse proxy",
+      "Automated deployments on Railway with Supabase Postgres",
     ],
     stack: ["Go", "Chi", "Astro", "Vue 3", "Supabase", "PostgreSQL", "Caddy", "Railway"],
     year: "2026",
@@ -64,11 +64,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "CRM & AI",
     status: "Active",
     description:
-      "ระบบ AI วิเคราะห์เอกสารประกวดราคา (TOR / e-bidding) ขนาดยาว 100+ หน้า สกัดงบประมาณ กำหนดการ ตรวจคุณสมบัติ และจุดตายสัญญา พร้อมส่งออก Excel หลายแท็บ",
+      "AI-powered analyzer for 100+ page government tender (TOR / e-bidding) PDFs. Extracts budgets, deadlines, compliance checklists, and contract dealbreakers with multi-tab Excel export.",
     highlights: [
-      "วิเคราะห์ PDF ยาวด้วย Google GenAI SDK (Gemini 2.5 Flash / Pro)",
-      "ตรวจคุณสมบัติ e-bidding พร้อมจัดระดับความเสี่ยง (FATAL → LOW)",
-      "ส่งออกรายงาน Excel 5 แท็บอัตโนมัติด้วย openpyxl",
+      "Long-document PDF analysis via Google GenAI SDK (Gemini 2.5 Flash / Pro)",
+      "e-bidding eligibility checklist with risk severity tagging (FATAL to LOW)",
+      "Automated 5-tab formatted Excel reports built with openpyxl",
     ],
     stack: ["Python", "Streamlit", "Gemini API", "Pydantic", "PyMuPDF", "openpyxl"],
     year: "2026",
@@ -81,11 +81,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "Websites",
     status: "Production",
     description:
-      "เว็บไซต์บริษัทที่ปรึกษาวีซ่าและกฎหมายคนเข้าเมือง รองรับการจัดการเนื้อหาเองผ่าน Keystatic CMS พร้อมระบบส่งอีเมลติดต่อและโครงสร้าง SEO",
+      "Corporate website for a visa and immigration advisory firm, with self-managed content via Keystatic CMS, Nodemailer contact forms, and technical SEO.",
     highlights: [
-      "Next.js 16 + React 19 + Tailwind CSS 4",
-      "Keystatic CMS สำหรับจัดการบทความและบริการ",
-      "ระบบฟอร์มติดต่อผ่าน Nodemailer พร้อมปรับแต่ง SEO",
+      "Next.js 16 + React 19 + Tailwind CSS 4 architecture",
+      "Keystatic CMS for articles and service pages",
+      "Nodemailer inquiry pipeline with SEO-optimized structure",
     ],
     stack: ["Next.js 16", "React 19", "Keystatic CMS", "Tailwind 4", "Nodemailer"],
     year: "2026",
@@ -98,11 +98,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "Websites",
     status: "Production",
     description:
-      "เว็บไซต์บริการทำความสะอาดที่เน้นประสบการณ์ใช้งานลื่นไหล รองรับหลายภาษา (i18n) มีลูกเล่น 3D ด้วย Three.js และฟอร์มจองบริการ",
+      "Modern cleaning service website with smooth interactive UX, multi-language support (i18n), Three.js 3D visuals, and an integrated booking flow.",
     highlights: [
-      "Interactive 3D visual ด้วย Three.js",
-      "รองรับหลายภาษา (i18n) และหน้าจองบริการ",
-      "มี unit test ครอบคลุมด้วย Node Test Runner + tsx",
+      "Interactive 3D visuals powered by Three.js",
+      "Multi-language support (i18n) and online booking form",
+      "Unit-tested with Node Test Runner and tsx",
     ],
     stack: ["Next.js 16", "React 19", "Tailwind 4", "Three.js", "TypeScript", "i18n"],
     year: "2026",
@@ -115,11 +115,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "Websites",
     status: "Production",
     description:
-      "เว็บไซต์องค์กรสไตล์โมเดิร์น สร้างด้วย Next.js 16 และ Tailwind CSS 4 (Turbopack) เน้นความเร็วในการโหลดและโครงสร้างโค้ดที่ดูแลง่าย",
+      "Clean, responsive corporate website built with Next.js 16 and Tailwind CSS 4 (Turbopack), focused on fast page loads and maintainable code.",
     highlights: [
       "Next.js 16 + React 19 + Turbopack build pipeline",
-      "Responsive layout รองรับมือถือและเดสก์ท็อป",
-      "Tailwind CSS 4 สำหรับ design system ที่เบากว่าเดิม",
+      "Responsive layout tailored for mobile and desktop",
+      "Lightweight design system with Tailwind CSS 4",
     ],
     stack: ["Next.js 16", "React 19", "Tailwind 4", "TypeScript"],
     year: "2026",
@@ -132,11 +132,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "Dev Tools",
     status: "Internal",
     description:
-      "เครื่องมือ CLI ตรวจสอบคุณภาพเว็บไซต์แบบอัตโนมัติ ครอบคลุม Security headers, Performance, Mobile UX และ SEO ด้วย Playwright",
+      "Automated CLI quality and security auditor covering HTTP security headers, performance, mobile UX, and SEO using headless Playwright.",
     highlights: [
-      "สั่งรันผ่าน CLI (`web-audit`) รายงานผลแบบกระชับ",
-      "ใช้ Playwright จำลองการเปิดเว็บจริงและตรวจ DOM/network",
-      "ออกแบบให้ประหยัดเวลา audit ก่อนขึ้น production",
+      "Single-command CLI (`web-audit`) with concise reporting",
+      "Real browser checks via Playwright for DOM and network inspection",
+      "Built to accelerate pre-release audits before production deploys",
     ],
     stack: ["TypeScript", "Playwright", "Node.js", "Commander", "Axios"],
     year: "2026",
@@ -149,11 +149,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "n8n Automation",
     status: "Active",
     description:
-      "ระบบ automation ครบวงจรบน n8n จำนวน 3 instances รวม 35 workflows (Active 19 ตัว) ครอบคลุมทั้งธุรกิจอสังหาริมทรัพย์, รับซื้อรถยนต์, คลีนนิ่ง และวีซ่า",
+      "Full-scale automation ecosystem across 3 n8n instances totaling 35 workflows (19 active in production) supporting real estate, automotive, cleaning, and visa operations.",
     highlights: [
-      "Real Estate LINE OA Bots (14 active): Condo Thai, Property Cloud TH, @rent24, @pccenter และกลุ่ม @condo",
-      "Automotive & Social Lead (5 active): รับซื้อรถยนต์ 4 ช่องทาง + Facebook webhook automation",
-      "Workflows ฝั่งปฏิบัติการ: WhatsApp AI Chatbot, ProVisa, SmileClean และติดตาม old lead",
+      "Real Estate LINE OA Bots (14 active): Condo Thai, Property Cloud TH, @rent24, @pccenter, and @condo channels",
+      "Automotive & Social Lead (5 active): 4 car-buying channels + Facebook webhook automation",
+      "Operations workflows: WhatsApp AI Chatbot, ProVisa, SmileClean, and old-lead follow-up",
     ],
     stack: ["n8n", "Webhooks", "LINE OA API", "Facebook API", "WhatsApp API"],
     year: "2026",
@@ -166,11 +166,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "n8n Automation",
     status: "Active",
     description:
-      "ชุด workflow สายอสังหาฯ ทั้งการเก็บทรัพย์อัตโนมัติจาก Facebook Groups / Marketplace (Apify) และการแปลงโพสต์เป็นแคปชัน FB + รายละเอียดเว็บผ่าน LINE และ AI",
+      "End-to-end real estate automation suite combining property scrapers (Facebook Groups & Marketplace via Apify) with an AI content pipeline triggered from LINE.",
     highlights: [
-      "เก็บทรัพย์อัตโนมัติแยกประเภท: คอนโด, สำนักงาน, โกดัง/โรงงาน (FB Groups) และ FB Marketplace (Apify)",
-      "LINE → AI Extraction → เขียนแคปชัน FB & Web → บันทึก Google Sheets → ตอบกลับ LINE",
-      "ออกแบบเป็น modular workflows แยกตามประเภททรัพย์เพื่อดูแลง่าย",
+      "Automated property collectors for Condos, Offices, Warehouses/Factories, and FB Marketplace",
+      "LINE → AI Extraction → FB caption & web description → Google Sheets → LINE reply",
+      "Modular workflow architecture separated by property type for easy scaling",
     ],
     stack: ["n8n", "Apify", "LINE Messaging API", "AI Extraction", "Google Sheets"],
     year: "2026",
@@ -183,11 +183,11 @@ export const PROJECTS: ProjectItem[] = [
     categoryLabel: "n8n Automation",
     status: "Internal",
     description:
-      "คลัง workflow มาตรฐานที่จัดหมวดหมู่และผ่านการ audit runtime & security migration พร้อมใช้งานซ้ำในงานลูกค้าและระบบภายใน",
+      "Categorized library of production-ready automation workflows backed by runtime audits and security migration docs for rapid reuse across client projects.",
     highlights: [
       "Chatbot & Messaging, CRM Leads, Content & Social, E-Commerce Ops",
-      "Email AI, Security Monitoring และ Separated Modular Workflows",
-      "มีเอกสาร Production Setup, Node Audit และ Security Migration ครบถ้วน",
+      "Email AI, Security Monitoring, and Separated Modular Workflows",
+      "Documented with Production Setup, Node Audit, and Security Migration guides",
     ],
     stack: ["n8n", "REST API", "Security Audit", "Automation Architecture"],
     year: "2026",
