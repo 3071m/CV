@@ -151,7 +151,7 @@ export default function PortfolioClient() {
           aria-labelledby="project-modal-title"
         >
           <div
-            className="relative w-full max-w-xl rounded-2xl border border-cyan-500/35 bg-[#061526] p-6 shadow-2xl sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-cyan-500/35 bg-[#061526] p-6 shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <button
@@ -189,6 +189,33 @@ export default function PortfolioClient() {
             <p className="mt-4 text-sm leading-relaxed text-slate-300">
               {selected.description}
             </p>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-cyan-950/80 bg-[#04101f]/80 p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-rose-300/90">
+                  Problem
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
+                  {selected.problem}
+                </p>
+              </div>
+              <div className="rounded-xl border border-cyan-950/80 bg-[#04101f]/80 p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">
+                  Solution
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
+                  {selected.solution}
+                </p>
+              </div>
+              <div className="rounded-xl border border-cyan-950/80 bg-[#04101f]/80 p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                  Outcome
+                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-slate-300">
+                  {selected.outcome}
+                </p>
+              </div>
+            </div>
 
             <div className="mt-5">
               <h4 className="text-xs font-semibold uppercase tracking-wider text-cyan-400/80">

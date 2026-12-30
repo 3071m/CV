@@ -14,7 +14,9 @@ export default function WorkflowCatalogClient() {
     items: q
       ? group.items.filter(
           (item) =>
-            item.toLowerCase().includes(q) ||
+            item.name.toLowerCase().includes(q) ||
+            item.detail.toLowerCase().includes(q) ||
+            item.tags.some((tag) => tag.toLowerCase().includes(q)) ||
             group.category.toLowerCase().includes(q)
         )
       : group.items,
@@ -30,13 +32,16 @@ export default function WorkflowCatalogClient() {
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50">
             33 Audited Workflow Blueprints
           </h2>
+          <p className="mt-1 text-xs text-slate-400">
+            Expand any domain or search by tool, platform, or use case.
+          </p>
         </div>
 
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search workflows..."
+          placeholder="Search workflows or tools..."
           className="w-full rounded-full border border-cyan-900/70 bg-[#061526]/70 px-4 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400/60 focus:outline-none sm:w-64"
         />
       </div>
@@ -56,29 +61,53 @@ export default function WorkflowCatalogClient() {
                 }
                 className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left"
               >
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-semibold text-cyan-50">
-                    {group.category}
-                  </span>
-                  <span className="rounded-full border border-cyan-500/20 bg-cyan-950/60 px-2 py-0.5 font-mono text-[11px] text-cyan-300">
-                    {group.items.length}
-                  </span>
+                <div>
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-semibold text-cyan-50">
+                      {group.category}
+                    </span>
+                    <span className="rounded-full border border-cyan-500/20 bg-cyan-950/60 px-2 py-0.5 font-mono text-[11px] text-cyan-300">
+                      {group.items.length}
+                    </span>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-400">
+                    {group.description}
+                  </p>
                 </div>
-                <span className="text-xs text-cyan-400">
+                <span className="shrink-0 text-sm text-cyan-400">
                   {isOpen ? "−" : "+"}
                 </span>
               </button>
 
               {isOpen && (
                 <div className="border-t border-cyan-950/80 px-5 py-4">
-                  <div className="grid gap-2 sm:grid-cols-2">
+                  <div className="grid gap-3 sm:grid-cols-2">
                     {group.items.map((item) => (
                       <div
-                        key={item}
-                        className="flex items-center gap-2 rounded-lg border border-cyan-950/70 bg-[#04101f]/70 px-3 py-2 text-xs text-slate-300"
+                        key={item.name}
+                        className="flex flex-col justify-between rounded-xl border border-cyan-950/80 bg-[#04101f]/75 p-3.5"
                       >
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400/70" />
-                        <span>{item}</span>
+                        <div>
+                          <div className="flex items-start gap-2">
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400/80" />
+                            <h4 className="text-xs font-semibold text-slate-100">
+                              {item.name}
+                            </h4>
+                          </div>
+                          <p className="mt-1.5 pl-3.5 text-[11px] leading-relaxed text-slate-400">
+                            {item.detail}
+                          </p>
+                        </div>
+                        <div className="mt-2.5 flex flex-wrap gap-1 pl-3.5">
+                          {item.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded border border-cyan-900/60 bg-[#081d33]/80 px-1.5 py-0.5 font-mono text-[10px] text-cyan-200/80"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     ))}
                   </div>
