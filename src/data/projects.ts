@@ -7,6 +7,9 @@ export interface ProjectItem {
   category: ProjectCategory;
   categoryLabel: string;
   status: "Production" | "Active" | "Internal" | "Blueprint";
+  featured?: boolean;
+  impact: string;
+  summary: string;
   description: string;
   highlights: string[];
   stack: string[];
@@ -15,10 +18,10 @@ export interface ProjectItem {
 
 export const CATEGORIES: { key: "all" | ProjectCategory; label: string }[] = [
   { key: "all", label: "All" },
-  { key: "web", label: "Websites" },
   { key: "crm-ai", label: "CRM & AI" },
-  { key: "tools", label: "Dev Tools" },
   { key: "automation", label: "n8n Automation" },
+  { key: "web", label: "Websites" },
+  { key: "tools", label: "Dev Tools" },
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -29,6 +32,10 @@ export const PROJECTS: ProjectItem[] = [
     category: "crm-ai",
     categoryLabel: "CRM & AI",
     status: "Production",
+    featured: true,
+    impact: "End-to-End Staff + Client Portal",
+    summary:
+      "Full visa operations platform uniting 2FA staff workflows, client self-service, WhatsApp Cloud API, and Groq AI lead qualification.",
     description:
       "End-to-end enterprise management system for visa consultation and immigration workflows, featuring a Staff Workspace, Customer Portal, document management, invoicing, WhatsApp Cloud API, and an AI assistant.",
     highlights: [
@@ -40,12 +47,36 @@ export const PROJECTS: ProjectItem[] = [
     year: "2026",
   },
   {
+    id: "n8n-lead-automation",
+    title: "Multi-Channel Lead & Chat Automation",
+    subtitle: "35 Connected Workflows · 19 Active in Production",
+    category: "automation",
+    categoryLabel: "n8n Automation",
+    status: "Active",
+    featured: true,
+    impact: "35 Workflows · 19 Active",
+    summary:
+      "Three production n8n instances automating LINE OA, Facebook, and WhatsApp lead intake across real estate, automotive, and service brands.",
+    description:
+      "Full-scale automation ecosystem across 3 n8n instances totaling 35 workflows (19 active in production) supporting real estate, automotive, cleaning, and visa operations.",
+    highlights: [
+      "Real Estate LINE OA Bots (14 active): Condo Thai, Property Cloud TH, @rent24, @pccenter, and @condo channels",
+      "Automotive & Social Lead (5 active): 4 car-buying channels + Facebook webhook automation",
+      "Operations workflows: WhatsApp AI Chatbot, ProVisa, SmileClean, and old-lead follow-up",
+    ],
+    stack: ["n8n", "Webhooks", "LINE OA API", "Facebook API", "WhatsApp API"],
+    year: "2026",
+  },
+  {
     id: "odysight-crm-v2",
     title: "Odysight / Smile Clean CRM",
     subtitle: "High-Performance Go + Astro CRM",
     category: "crm-ai",
     categoryLabel: "CRM & AI",
     status: "Production",
+    impact: "Go 1.27 + Astro SSR",
+    summary:
+      "Low-latency CRM pairing a Go Chi REST API with an Astro/Vue 3 SSR frontend behind Caddy 2 on Railway and Supabase Postgres.",
     description:
       "Next-generation CRM engineered for speed and reliability, pairing a Go REST API with an Astro/Vue 3 SSR frontend and Supabase PostgreSQL deployed on Railway.",
     highlights: [
@@ -59,10 +90,13 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "tor-intel-ai",
     title: "TOR-Intel-AI",
-    subtitle: "Thai Government Procurement Intelligence",
+    subtitle: "Government Procurement Intelligence",
     category: "crm-ai",
     categoryLabel: "CRM & AI",
     status: "Active",
+    impact: "100+ Page PDF → 5-Tab Excel",
+    summary:
+      "Gemini-powered tender analyzer extracting budgets, deadlines, compliance risks, and dealbreakers into styled multi-tab Excel reports.",
     description:
       "AI-powered analyzer for 100+ page government tender (TOR / e-bidding) PDFs. Extracts budgets, deadlines, compliance checklists, and contract dealbreakers with multi-tab Excel export.",
     highlights: [
@@ -74,20 +108,23 @@ export const PROJECTS: ProjectItem[] = [
     year: "2026",
   },
   {
-    id: "provisabangkok-web",
-    title: "ProVisa Bangkok Website",
-    subtitle: "Corporate Site + Headless CMS",
-    category: "web",
-    categoryLabel: "Websites",
-    status: "Production",
+    id: "n8n-real-estate-ai",
+    title: "Real Estate AI Pipeline & Scrapers",
+    subtitle: "Apify + FB Groups + LINE → Sheets / FB / Web",
+    category: "automation",
+    categoryLabel: "n8n Automation",
+    status: "Active",
+    impact: "Scrapers + AI Copywriting",
+    summary:
+      "Automated property collectors feeding an AI pipeline that turns LINE messages into structured Sheets rows, FB captions, and web copy.",
     description:
-      "Corporate website for a visa and immigration advisory firm, with self-managed content via Keystatic CMS, Nodemailer contact forms, and technical SEO.",
+      "End-to-end real estate automation suite combining property scrapers (Facebook Groups & Marketplace via Apify) with an AI content pipeline triggered from LINE.",
     highlights: [
-      "Next.js 16 + React 19 + Tailwind CSS 4 architecture",
-      "Keystatic CMS for articles and service pages",
-      "Nodemailer inquiry pipeline with SEO-optimized structure",
+      "Automated property collectors for Condos, Offices, Warehouses/Factories, and FB Marketplace",
+      "LINE → AI Extraction → FB caption & web description → Google Sheets → LINE reply",
+      "Modular workflow architecture separated by property type for easy scaling",
     ],
-    stack: ["Next.js 16", "React 19", "Keystatic CMS", "Tailwind 4", "Nodemailer"],
+    stack: ["n8n", "Apify", "LINE Messaging API", "AI Extraction", "Google Sheets"],
     year: "2026",
   },
   {
@@ -97,6 +134,9 @@ export const PROJECTS: ProjectItem[] = [
     category: "web",
     categoryLabel: "Websites",
     status: "Production",
+    impact: "3D + i18n + Booking",
+    summary:
+      "Multi-language cleaning service web app with interactive Three.js visuals, booking flow, and automated Node unit tests.",
     description:
       "Modern cleaning service website with smooth interactive UX, multi-language support (i18n), Three.js 3D visuals, and an integrated booking flow.",
     highlights: [
@@ -108,12 +148,35 @@ export const PROJECTS: ProjectItem[] = [
     year: "2026",
   },
   {
+    id: "provisabangkok-web",
+    title: "ProVisa Bangkok Website",
+    subtitle: "Corporate Site + Headless CMS",
+    category: "web",
+    categoryLabel: "Websites",
+    status: "Production",
+    impact: "Next.js 16 + Keystatic CMS",
+    summary:
+      "SEO-tuned corporate advisory site with self-managed Keystatic CMS content and Nodemailer inquiry routing.",
+    description:
+      "Corporate website for a visa and immigration advisory firm, with self-managed content via Keystatic CMS, Nodemailer contact forms, and technical SEO.",
+    highlights: [
+      "Next.js 16 + React 19 + Tailwind CSS 4 architecture",
+      "Keystatic CMS for articles and service pages",
+      "Nodemailer inquiry pipeline with SEO-optimized structure",
+    ],
+    stack: ["Next.js 16", "React 19", "Keystatic CMS", "Tailwind 4", "Nodemailer"],
+    year: "2026",
+  },
+  {
     id: "mintra-international-web",
     title: "Mintra International",
     subtitle: "Modern Business Website",
     category: "web",
     categoryLabel: "Websites",
     status: "Production",
+    impact: "Turbopack + Tailwind 4",
+    summary:
+      "Fast, responsive corporate website built on Next.js 16 and Tailwind CSS 4 with a clean, maintainable component system.",
     description:
       "Clean, responsive corporate website built with Next.js 16 and Tailwind CSS 4 (Turbopack), focused on fast page loads and maintainable code.",
     highlights: [
@@ -131,6 +194,9 @@ export const PROJECTS: ProjectItem[] = [
     category: "tools",
     categoryLabel: "Dev Tools",
     status: "Internal",
+    impact: "Playwright CLI Auditor",
+    summary:
+      "One-command CLI auditing HTTP security headers, performance, mobile UX, and SEO via headless Playwright before deploy.",
     description:
       "Automated CLI quality and security auditor covering HTTP security headers, performance, mobile UX, and SEO using headless Playwright.",
     highlights: [
@@ -142,46 +208,15 @@ export const PROJECTS: ProjectItem[] = [
     year: "2026",
   },
   {
-    id: "n8n-lead-automation",
-    title: "Multi-Channel Lead & Chat Automation",
-    subtitle: "35 Connected Workflows · 19 Active in Production",
-    category: "automation",
-    categoryLabel: "n8n Automation",
-    status: "Active",
-    description:
-      "Full-scale automation ecosystem across 3 n8n instances totaling 35 workflows (19 active in production) supporting real estate, automotive, cleaning, and visa operations.",
-    highlights: [
-      "Real Estate LINE OA Bots (14 active): Condo Thai, Property Cloud TH, @rent24, @pccenter, and @condo channels",
-      "Automotive & Social Lead (5 active): 4 car-buying channels + Facebook webhook automation",
-      "Operations workflows: WhatsApp AI Chatbot, ProVisa, SmileClean, and old-lead follow-up",
-    ],
-    stack: ["n8n", "Webhooks", "LINE OA API", "Facebook API", "WhatsApp API"],
-    year: "2026",
-  },
-  {
-    id: "n8n-real-estate-ai",
-    title: "Real Estate AI Pipeline & Scrapers",
-    subtitle: "Apify + FB Groups + LINE → Sheets / FB / Web",
-    category: "automation",
-    categoryLabel: "n8n Automation",
-    status: "Active",
-    description:
-      "End-to-end real estate automation suite combining property scrapers (Facebook Groups & Marketplace via Apify) with an AI content pipeline triggered from LINE.",
-    highlights: [
-      "Automated property collectors for Condos, Offices, Warehouses/Factories, and FB Marketplace",
-      "LINE → AI Extraction → FB caption & web description → Google Sheets → LINE reply",
-      "Modular workflow architecture separated by property type for easy scaling",
-    ],
-    stack: ["n8n", "Apify", "LINE Messaging API", "AI Extraction", "Google Sheets"],
-    year: "2026",
-  },
-  {
     id: "n8n-project-library",
     title: "n8n Production Workflow Library",
     subtitle: "7 Reusable Automation Modules",
     category: "automation",
     categoryLabel: "n8n Automation",
     status: "Internal",
+    impact: "33 Audited Blueprints",
+    summary:
+      "Structured library of reusable workflows with runtime audits and security migration documentation across 7 domains.",
     description:
       "Categorized library of production-ready automation workflows backed by runtime audits and security migration docs for rapid reuse across client projects.",
     highlights: [
@@ -197,7 +232,7 @@ export const PROJECTS: ProjectItem[] = [
 export const STATS = [
   { label: "Web & App Projects", value: "7+" },
   { label: "Connected n8n Workflows", value: "35" },
-  { label: "n8n Library Workflows", value: "33" },
+  { label: "n8n Library Blueprints", value: "33" },
   { label: "Core Stack", value: "TS / Go / Py" },
 ];
 

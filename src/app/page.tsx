@@ -1,14 +1,16 @@
+import ContactActions from "@/components/ContactActions";
 import PortfolioClient from "@/components/PortfolioClient";
-import { N8N_LIBRARY, STATS } from "@/data/projects";
+import WorkflowCatalogClient from "@/components/WorkflowCatalogClient";
+import { STATS } from "@/data/projects";
 
 export default function Home() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#030b14] text-slate-100">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(6,182,212,0.18),rgba(14,116,144,0.08)_45%,transparent_75%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[560px] bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(6,182,212,0.2),rgba(14,116,144,0.08)_45%,transparent_75%)]"
       />
-      <div className="relative mx-auto max-w-5xl px-6 py-10 sm:py-16">
+      <div className="relative mx-auto max-w-5xl px-6 py-10 sm:py-14">
         {/* Header / Nav */}
         <header className="flex items-center justify-between border-b border-cyan-950/80 pb-6">
           <a href="#" className="font-mono text-sm font-semibold tracking-tight text-cyan-100">
@@ -30,35 +32,69 @@ export default function Home() {
           </nav>
         </header>
 
-        {/* Hero */}
-        <section className="py-16 sm:py-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-950/40 px-3 py-1 text-xs text-cyan-200">
-            <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-            Full-Stack Developer &amp; Automation Builder
+        {/* Hero with Above-the-Fold System Snapshot */}
+        <section className="grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-950/40 px-3 py-1 text-xs text-cyan-200">
+              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+              Full-Stack Developer &amp; Automation Builder
+            </div>
+
+            <h1 className="mt-6 text-3xl font-semibold leading-tight tracking-tight text-slate-50 sm:text-5xl">
+              Production web apps, AI tools &amp; automation that ship.
+            </h1>
+
+            <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
+              Building fast full-stack platforms with Next.js, Go, and Python—connected
+              to 35+ live and modular n8n workflows that cut manual work to zero.
+            </p>
+
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="#projects"
+                className="rounded-full bg-cyan-400 px-5 py-2.5 text-sm font-medium text-[#030b14] transition hover:bg-cyan-300"
+              >
+                Explore Bento Work
+              </a>
+              <a
+                href="#workflows"
+                className="rounded-full border border-cyan-900/80 bg-[#061526]/60 px-5 py-2.5 text-sm font-medium text-cyan-100 transition hover:border-cyan-500/50 hover:text-white"
+              >
+                33 n8n Blueprints
+              </a>
+            </div>
           </div>
 
-          <h1 className="mt-6 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-slate-50 sm:text-5xl">
-            Building production websites, CRM platforms, AI tools, and automation pipelines.
-          </h1>
+          {/* Visual Proof Card */}
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-cyan-500/25 bg-[#061526]/80 p-5 font-mono text-xs shadow-[0_0_50px_-20px_rgba(34,211,238,0.35)] backdrop-blur-sm">
+              <div className="flex items-center justify-between border-b border-cyan-950/80 pb-3 text-[11px] text-slate-400">
+                <span>system.overview</span>
+                <span className="flex items-center gap-1.5 text-emerald-300">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  live
+                </span>
+              </div>
 
-          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-            A curated showcase of full-stack web applications built with Next.js, Go, and Python,
-            paired with AI integrations and n8n workflow automation designed to eliminate manual work.
-          </p>
-
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href="#projects"
-              className="rounded-full bg-cyan-400 px-5 py-2.5 text-sm font-medium text-[#030b14] transition hover:bg-cyan-300"
-            >
-              View Projects
-            </a>
-            <a
-              href="#contact"
-              className="rounded-full border border-cyan-900/80 bg-[#061526]/60 px-5 py-2.5 text-sm font-medium text-cyan-100 transition hover:border-cyan-500/50 hover:text-white"
-            >
-              Get in Touch
-            </a>
+              <div className="mt-4 space-y-2.5">
+                <div className="flex items-center justify-between rounded-lg border border-cyan-950/80 bg-[#04101f]/80 px-3 py-2">
+                  <span className="text-slate-400">CRM Platforms</span>
+                  <span className="text-cyan-200">ProVisa · Odysight</span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg border border-cyan-950/80 bg-[#04101f]/80 px-3 py-2">
+                  <span className="text-slate-400">AI Document Engine</span>
+                  <span className="text-cyan-200">TOR-Intel-AI</span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg border border-cyan-950/80 bg-[#04101f]/80 px-3 py-2">
+                  <span className="text-slate-400">n8n Active Nodes</span>
+                  <span className="text-emerald-300">19 prod / 35 total</span>
+                </div>
+                <div className="flex items-center justify-between rounded-lg border border-cyan-950/80 bg-[#04101f]/80 px-3 py-2">
+                  <span className="text-slate-400">Blueprint Library</span>
+                  <span className="text-cyan-200">33 workflows</span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -74,46 +110,11 @@ export default function Home() {
           ))}
         </section>
 
-        {/* Filterable Projects */}
+        {/* Bento Grid + Detail Modal */}
         <PortfolioClient />
 
-        {/* Full n8n Workflow Library (33 Workflows) */}
-        <section id="workflows" className="border-t border-cyan-950/80 py-16">
-          <div>
-            <p className="text-xs font-medium uppercase tracking-[0.2em] text-cyan-400/80">
-              n8n Automation Catalog
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50">
-              All 33 n8n Workflow Projects
-            </h2>
-          </div>
-
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {N8N_LIBRARY.map((group) => (
-              <div
-                key={group.category}
-                className="rounded-2xl border border-cyan-900/50 bg-[#061526]/60 p-5 backdrop-blur-sm"
-              >
-                <div className="flex items-center justify-between gap-2 border-b border-cyan-950/80 pb-3">
-                  <h3 className="text-sm font-semibold text-cyan-50">
-                    {group.category}
-                  </h3>
-                  <span className="rounded-full border border-cyan-500/20 bg-cyan-950/60 px-2 py-0.5 font-mono text-[11px] text-cyan-300">
-                    {group.count}
-                  </span>
-                </div>
-                <ul className="mt-3 space-y-1.5 text-xs text-slate-300">
-                  {group.items.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-cyan-500/70" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* Searchable Accordion for 33 n8n Workflows */}
+        <WorkflowCatalogClient />
 
         {/* Tech Stack Overview */}
         <section id="stack" className="border-t border-cyan-950/80 py-16">
@@ -158,22 +159,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3 text-xs">
-            <a
-              href="https://github.com/3071m"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-cyan-900/80 bg-[#061526]/60 px-4 py-2 text-cyan-100 transition hover:border-cyan-500/50 hover:text-white"
-            >
-              GitHub
-            </a>
-            <a
-              href="mailto:hello@example.com"
-              className="rounded-full border border-cyan-900/80 bg-[#061526]/60 px-4 py-2 text-cyan-100 transition hover:border-cyan-500/50 hover:text-white"
-            >
-              Email
-            </a>
-          </div>
+          <ContactActions />
         </footer>
       </div>
     </div>
