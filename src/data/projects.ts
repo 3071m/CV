@@ -311,6 +311,7 @@ export interface WorkflowBlueprint {
   name: string;
   detail: string;
   tags: string[];
+  steps: string[];
 }
 
 export interface WorkflowGroup {
@@ -326,19 +327,19 @@ export const N8N_LIBRARY: WorkflowGroup[] = [
     description: "End-to-end generative pipelines for images, short-form video, podcasts, e-books, and social publishing.",
     count: 13,
     items: [
-      { name: "AI Image Generator from Form", detail: "Receives form requests, generates AI images, and saves outputs automatically to Google Drive.", tags: ["Form", "AI Image", "Drive"] },
-      { name: "Automated Product Image Generator from Sheets", detail: "Reads product rows from Google Sheets and batch-creates matching visual assets.", tags: ["Sheets", "AI Image"] },
-      { name: "Multi-Scene Product Promo Video Generator", detail: "Generates multi-scene product clips and merges them into a finished promo video.", tags: ["Video", "AI Pipeline"] },
-      { name: "Veo Product Video Generator (KIE Veo)", detail: "Produces AI product video clips via KIE Veo API and archives rendered files.", tags: ["KIE Veo", "Video"] },
-      { name: "AI UGC Product Video Generator", detail: "Drafts UGC-style scripts and creates matching product video clips from source images.", tags: ["UGC", "Video AI"] },
-      { name: "Unified AI Image & Video Hub", detail: "Centralized router combining image/video generation tasks and multi-channel delivery.", tags: ["Router", "Multi-Channel"] },
-      { name: "Automated Social Media Post Queue", detail: "Reads scheduled queues from Google Sheets and handles video/social publishing.", tags: ["Sheets", "Scheduler"] },
-      { name: "AI E-Book Generator", detail: "Outlines chapters, writes full draft text, and generates accompanying e-book illustrations.", tags: ["LLM", "Publishing"] },
-      { name: "AI News & RSS Summarizer", detail: "Fetches RSS feeds, summarizes key stories with AI, and stores structured digests.", tags: ["RSS", "Summary AI"] },
-      { name: "Facebook Content & Posting Manager", detail: "Creates, queues, and manages automated content posting for Facebook Pages.", tags: ["Facebook", "Content"] },
-      { name: "AI SEO Article Generator", detail: "Produces search-optimized long-form articles and supporting metadata automatically.", tags: ["SEO", "LLM"] },
-      { name: "Automated Podcast Video Production", detail: "Builds audio/timeline tracks, renders podcast videos, and routes final assets.", tags: ["Audio", "Render"] },
-      { name: "AI Prompt Generator & Optimizer", detail: "Takes structured form inputs and crafts refined prompts ready for image/video models.", tags: ["Prompting", "Form"] },
+      { name: "AI Image Generator from Form", detail: "Receives form requests, generates AI images, and saves outputs automatically to Google Drive.", tags: ["Form", "AI Image", "Drive"], steps: ["Receive prompt & style via n8n Form Trigger", "Build structured image generation payload", "Call AI image generation API & poll result", "Upload generated image to Google Drive folder", "Return file URL and completion status"] },
+      { name: "Automated Product Image Generator from Sheets", detail: "Reads product rows from Google Sheets and batch-creates matching visual assets.", tags: ["Sheets", "AI Image"], steps: ["Read pending product rows from Google Sheets", "Compose scene/lighting prompt per SKU", "Generate product visuals via AI image model", "Store outputs and update image URL back to Sheets"] },
+      { name: "Multi-Scene Product Promo Video Generator", detail: "Generates multi-scene product clips and merges them into a finished promo video.", tags: ["Video", "AI Pipeline"], steps: ["Split product brief into multiple video scenes", "Generate AI video clip for each scene in sequence", "Merge clips and transitions into final promo video", "Archive final MP4 and return shareable link"] },
+      { name: "Veo Product Video Generator (KIE Veo)", detail: "Produces AI product video clips via KIE Veo API and archives rendered files.", tags: ["KIE Veo", "Video"], steps: ["Accept product reference image & motion prompt", "Submit generation job to KIE Veo API", "Wait/poll until video rendering completes", "Download MP4 and archive to cloud storage"] },
+      { name: "AI UGC Product Video Generator", detail: "Drafts UGC-style scripts and creates matching product video clips from source images.", tags: ["UGC", "Video AI"], steps: ["Read source product photo & target audience", "Generate conversational UGC hook and script via LLM", "Render matching video clip from image + script", "Save ready-to-post UGC clip with caption"] },
+      { name: "Unified AI Image & Video Hub", detail: "Centralized router combining image/video generation tasks and multi-channel delivery.", tags: ["Router", "Multi-Channel"], steps: ["Receive unified request with media type & channel", "Route via Switch node to Image or Video sub-flow", "Execute selected AI model & track job status", "Deliver finished asset back to requester channel"] },
+      { name: "Automated Social Media Post Queue", detail: "Reads scheduled queues from Google Sheets and handles video/social publishing.", tags: ["Sheets", "Scheduler"], steps: ["Cron/Schedule polls Google Sheets for due posts", "Validate media link, caption, and target platform", "Publish video/post through social platform API", "Mark row as Published with post ID & timestamp"] },
+      { name: "AI E-Book Generator", detail: "Outlines chapters, writes full draft text, and generates accompanying e-book illustrations.", tags: ["LLM", "Publishing"], steps: ["Receive e-book topic and target audience", "Generate table of contents & chapter outline", "Loop chapters to draft full content via LLM", "Generate matching chapter illustrations", "Compile complete e-book assets for export"] },
+      { name: "AI News & RSS Summarizer", detail: "Fetches RSS feeds, summarizes key stories with AI, and stores structured digests.", tags: ["RSS", "Summary AI"], steps: ["Fetch latest articles from configured RSS feeds", "Filter duplicates and clean article HTML/text", "Summarize key takeaways & sentiment via AI", "Save structured digest for review or publishing"] },
+      { name: "Facebook Content & Posting Manager", detail: "Creates, queues, and manages automated content posting for Facebook Pages.", tags: ["Facebook", "Content"], steps: ["Read content brief or approved queue item", "Draft engaging Facebook caption & hashtags via AI", "Attach image/video asset from storage", "Publish or schedule post via Facebook Graph API", "Record status and post URL back to tracker"] },
+      { name: "AI SEO Article Generator", detail: "Produces search-optimized long-form articles and supporting metadata automatically.", tags: ["SEO", "LLM"], steps: ["Accept target keyword and search intent", "Generate SEO outline, headings, and FAQ plan", "Draft long-form article plus meta title/description", "Format clean Markdown/HTML output for CMS"] },
+      { name: "Automated Podcast Video Production", detail: "Builds audio/timeline tracks, renders podcast videos, and routes final assets.", tags: ["Audio", "Render"], steps: ["Prepare podcast script/segments and voice track", "Assemble audio and visual timeline JSON", "Trigger automated video rendering pipeline", "Verify final render and deliver to output folder"] },
+      { name: "AI Prompt Generator & Optimizer", detail: "Takes structured form inputs and crafts refined prompts ready for image/video models.", tags: ["Prompting", "Form"], steps: ["Collect subject, style, camera, and mood via form", "Apply prompt-engineering template rules via LLM", "Generate polished positive/negative prompt variants", "Return copy-ready prompts to the user"] },
     ],
   },
   {
@@ -346,12 +347,12 @@ export const N8N_LIBRARY: WorkflowGroup[] = [
     description: "Multi-channel conversational bots across Telegram, Facebook Messenger, LINE OA, and web Q&A.",
     count: 6,
     items: [
-      { name: "Telegram Voice/Video Transcription & Reply Bot", detail: "Accepts voice or video notes, transcribes speech, and replies directly in Telegram.", tags: ["Telegram", "ASR"] },
-      { name: "Facebook Messenger AI Chatbot", detail: "Listens to inbound Facebook messages and generates context-aware AI replies.", tags: ["Facebook", "AI Agent"] },
-      { name: "Facebook & LINE Contractor Chatbot", detail: "Answers construction/contractor inquiries and logs customer details across both platforms.", tags: ["FB + LINE", "CRM"] },
-      { name: "LINE Game Top-Up Shop Chatbot", detail: "Automated customer support assistant handling game top-up inquiries on LINE.", tags: ["LINE", "Support"] },
-      { name: "LINE Translation & Note-Taking Assistant", detail: "Conversational helper that translates/explains sentences and saves structured notes.", tags: ["LINE", "Translate"] },
-      { name: "Website Summarizer & Q&A Bot", detail: "Accepts any URL, scrapes page content, and answers user questions via AI.", tags: ["URL", "RAG"] },
+      { name: "Telegram Voice/Video Transcription & Reply Bot", detail: "Accepts voice or video notes, transcribes speech, and replies directly in Telegram.", tags: ["Telegram", "ASR"], steps: ["Receive voice/video message via Telegram Webhook", "Download media file from Telegram servers", "Transcribe speech to text using ASR/AI model", "Generate concise reply or summary", "Send response back to user chat"] },
+      { name: "Facebook Messenger AI Chatbot", detail: "Listens to inbound Facebook messages and generates context-aware AI replies.", tags: ["Facebook", "AI Agent"], steps: ["Verify and ingest Facebook Webhook event", "Load conversation context and business prompt", "Generate natural response with AI Agent", "Send reply back via Messenger Send API"] },
+      { name: "Facebook & LINE Contractor Chatbot", detail: "Answers construction/contractor inquiries and logs customer details across both platforms.", tags: ["FB + LINE", "CRM"], steps: ["Receive customer inquiry from Facebook or LINE", "Normalize payload across both messaging channels", "Answer FAQ and extract project/contact details", "Log lead record into CRM/Sheets and confirm receipt"] },
+      { name: "LINE Game Top-Up Shop Chatbot", detail: "Automated customer support assistant handling game top-up inquiries on LINE.", tags: ["LINE", "Support"], steps: ["Receive customer message on LINE OA webhook", "Match intent (packages, pricing, order status)", "Generate guided reply with AI + shop rules", "Reply via LINE Messaging API"] },
+      { name: "LINE Translation & Note-Taking Assistant", detail: "Conversational helper that translates/explains sentences and saves structured notes.", tags: ["LINE", "Translate"], steps: ["Receive text message from user on LINE", "Detect command (translate, explain, or save note)", "Process with LLM for clear bilingual explanation", "Persist saved notes and reply immediately"] },
+      { name: "Website Summarizer & Q&A Bot", detail: "Accepts any URL, scrapes page content, and answers user questions via AI.", tags: ["URL", "RAG"], steps: ["Receive target URL and optional user question", "Fetch webpage HTML and extract clean text", "Chunk context and pass to AI model", "Return structured summary or direct Q&A answer"] },
     ],
   },
   {
@@ -359,9 +360,9 @@ export const N8N_LIBRARY: WorkflowGroup[] = [
     description: "Lead intake, OCR/slip verification, and knowledge-backed sales assistants.",
     count: 3,
     items: [
-      { name: "Facebook Payment Slip Verification", detail: "Captures payment slip images/data from Facebook and verifies transaction details.", tags: ["OCR", "Payments"] },
-      { name: "Knowledge-Base Sales Assistant", detail: "Answers sales team and prospect questions grounded directly in an internal knowledge base.", tags: ["RAG", "Sales"] },
-      { name: "Real Estate Lead Intake & Customer Manager", detail: "Receives property leads, replies automatically, and organizes buyer records.", tags: ["Real Estate", "CRM"] },
+      { name: "Facebook Payment Slip Verification", detail: "Captures payment slip images/data from Facebook and verifies transaction details.", tags: ["OCR", "Payments"], steps: ["Receive payment slip image via Facebook webhook", "Extract amount, date, sender, and ref ID with OCR/Vision", "Cross-check extracted data against expected order rules", "Log verification result and notify staff/customer"] },
+      { name: "Knowledge-Base Sales Assistant", detail: "Answers sales team and prospect questions grounded directly in an internal knowledge base.", tags: ["RAG", "Sales"], steps: ["Receive prospect or sales question", "Retrieve top matching chunks from knowledge base", "Generate grounded answer citing source facts", "Respond with clear next-step CTA"] },
+      { name: "Real Estate Lead Intake & Customer Manager", detail: "Receives property leads, replies automatically, and organizes buyer records.", tags: ["Real Estate", "CRM"], steps: ["Ingest buyer/renter inquiry from messaging webhook", "Extract budget, location, and property preferences", "Send instant acknowledgment reply", "Create or update customer record in tracker/CRM"] },
     ],
   },
   {
@@ -369,9 +370,9 @@ export const N8N_LIBRARY: WorkflowGroup[] = [
     description: "Catalog enrichment, attribute management, and logistics invoice processing.",
     count: 3,
     items: [
-      { name: "Product & Variant Categorization", detail: "Groups SKUs and variants automatically while generating structured product metadata.", tags: ["Catalog", "AI"] },
-      { name: "Automated Product Data Manager", detail: "Analyzes and updates product descriptions and attributes inside Google Sheets.", tags: ["Sheets", "Ops"] },
-      { name: "Automated Shipping Invoice Processor", detail: "Reads, parses, and organizes shipping bills pulled from Google Drive and Sheets.", tags: ["OCR", "Drive"] },
+      { name: "Product & Variant Categorization", detail: "Groups SKUs and variants automatically while generating structured product metadata.", tags: ["Catalog", "AI"], steps: ["Fetch raw SKU list and variant descriptions", "Classify categories, attributes, and parent groups via AI", "Validate normalized schema output", "Write grouped catalog back to database/Sheets"] },
+      { name: "Automated Product Data Manager", detail: "Analyzes and updates product descriptions and attributes inside Google Sheets.", tags: ["Sheets", "Ops"], steps: ["Read unenriched product rows from Google Sheets", "Analyze specs and enrich missing copy/attributes", "Format clean marketplace-ready fields", "Update target columns in Sheets"] },
+      { name: "Automated Shipping Invoice Processor", detail: "Reads, parses, and organizes shipping bills pulled from Google Drive and Sheets.", tags: ["OCR", "Drive"], steps: ["Watch or fetch shipping invoice files from Drive", "Extract carrier, tracking, weight, and fee via OCR/AI", "Normalize invoice rows into structured schema", "Append organized records into Google Sheets"] },
     ],
   },
   {
@@ -379,9 +380,9 @@ export const N8N_LIBRARY: WorkflowGroup[] = [
     description: "Inbox automation, RAG email search, and automated document summarization.",
     count: 3,
     items: [
-      { name: "AI Gmail Categorization & Automation", detail: "Classifies incoming Gmail threads and triggers downstream actions automatically.", tags: ["Gmail", "Classifier"] },
-      { name: "Email RAG Search & Q&A", detail: "Indexes emails into a searchable knowledge base for semantic question answering.", tags: ["RAG", "Email"] },
-      { name: "Google Drive File Summarizer", detail: "Fetches files from Google Drive, extracts text content, and produces AI summaries.", tags: ["Drive", "Summary"] },
+      { name: "AI Gmail Categorization & Automation", detail: "Classifies incoming Gmail threads and triggers downstream actions automatically.", tags: ["Gmail", "Classifier"], steps: ["Trigger on new incoming Gmail message", "Classify topic, urgency, and intent via AI", "Apply matching Gmail labels/folders", "Route priority items to downstream alert or draft"] },
+      { name: "Email RAG Search & Q&A", detail: "Indexes emails into a searchable knowledge base for semantic question answering.", tags: ["RAG", "Email"], steps: ["Ingest and clean email threads into chunks", "Generate embeddings and upsert to vector/knowledge store", "Accept natural-language search query", "Retrieve relevant emails and synthesize cited answer"] },
+      { name: "Google Drive File Summarizer", detail: "Fetches files from Google Drive, extracts text content, and produces AI summaries.", tags: ["Drive", "Summary"], steps: ["Fetch target document from Google Drive", "Extract raw text based on file type", "Summarize key points, decisions, and action items via AI", "Save or deliver concise summary report"] },
     ],
   },
   {
@@ -389,9 +390,9 @@ export const N8N_LIBRARY: WorkflowGroup[] = [
     description: "Threat-intelligence enrichment, alert triage, and SIEM incident automation.",
     count: 3,
     items: [
-      { name: "LINE Threat Intelligence Chatbot", detail: "Accepts security queries via LINE and queries threat-intelligence APIs in real time.", tags: ["LINE", "Threat Intel"] },
-      { name: "Alert Triage & IP Enrichment", detail: "Parses raw security alerts and enriches suspicious IP addresses automatically.", tags: ["SOC", "IP Lookup"] },
-      { name: "Wazuh Security Alert Analyzer", detail: "Enriches IOCs from Wazuh alerts, checks threat intel, and creates structured incidents.", tags: ["Wazuh", "SIEM"] },
+      { name: "LINE Threat Intelligence Chatbot", detail: "Accepts security queries via LINE and queries threat-intelligence APIs in real time.", tags: ["LINE", "Threat Intel"], steps: ["Receive IP, domain, hash, or URL query via LINE", "Validate IOC type and call threat-intelligence APIs", "Aggregate reputation score and risk indicators", "Reply with clean security briefing on LINE"] },
+      { name: "Alert Triage & IP Enrichment", detail: "Parses raw security alerts and enriches suspicious IP addresses automatically.", tags: ["SOC", "IP Lookup"], steps: ["Ingest raw security alert payload via webhook", "Extract source/destination IPs and key metadata", "Enrich IP reputation, geo, and ASN via lookup APIs", "Score severity and output triaged alert"] },
+      { name: "Wazuh Security Alert Analyzer", detail: "Enriches IOCs from Wazuh alerts, checks threat intel, and creates structured incidents.", tags: ["Wazuh", "SIEM"], steps: ["Receive Wazuh SIEM alert webhook", "Extract IOCs and map MITRE/rule context", "Query threat-intelligence feeds for confirmation", "Create structured incident record with recommended action"] },
     ],
   },
   {
@@ -399,8 +400,8 @@ export const N8N_LIBRARY: WorkflowGroup[] = [
     description: "Exploratory prototypes testing emerging AI video APIs and rendering pipelines.",
     count: 2,
     items: [
-      { name: "Fal AI Video Experiment", detail: "Sandbox workflow benchmarking Fal video generation endpoints (legacy Veo node disabled).", tags: ["Fal AI", "R&D"] },
-      { name: "Product Video Generation Prototype", detail: "Test harness for iterating on automated product video prompts and outputs.", tags: ["Prototype", "Video"] },
+      { name: "Fal AI Video Experiment", detail: "Sandbox workflow benchmarking Fal video generation endpoints (legacy Veo node disabled).", tags: ["Fal AI", "R&D"], steps: ["Load test prompt and reference media", "Send generation request to Fal AI endpoint", "Inspect latency, cost, and output quality", "Log benchmark result (legacy Veo branch disabled)"] },
+      { name: "Product Video Generation Prototype", detail: "Test harness for iterating on automated product video prompts and outputs.", tags: ["Prototype", "Video"], steps: ["Feed sample product data into test trigger", "Run prompt variation through video generation node", "Review output clip formatting and pacing", "Promote validated pattern to production hub"] },
     ],
   },
 ];
