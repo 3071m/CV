@@ -37,16 +37,17 @@ export default function Home() {
           <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/20 bg-cyan-950/40 px-3 py-1 text-xs text-cyan-200">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
-              Full-Stack Developer &amp; Automation Builder
+              AI Automation &amp; Software Solutions Developer
             </div>
 
             <h1 className="mt-6 text-3xl font-semibold leading-tight tracking-tight text-slate-50 sm:text-5xl">
-              Production web apps, AI tools &amp; automation that ship.
+              Practical AI automation &amp; web solutions built to scale.
             </h1>
 
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base">
-              Building fast full-stack platforms with Next.js, Go, and Python—connected
-              to 35+ live and modular n8n workflows that cut manual work to zero.
+              2+ years building n8n workflows and automated systems across AI Agents,
+              API integrations, chatbots, OCR, databases, and full-stack web apps—owned
+              end-to-end from analysis and design through testing and delivery.
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -122,26 +123,32 @@ export default function Home() {
             Capabilities
           </p>
           <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-50">
-            Core Tech Stack
+            Core Skills &amp; Tech Stack
           </h2>
 
-          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <div className="rounded-2xl border border-cyan-900/50 bg-[#061526]/60 p-5">
-              <h3 className="text-sm font-semibold text-cyan-50">Frontend &amp; Web</h3>
+              <h3 className="text-sm font-semibold text-cyan-50">Automation &amp; AI</h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                Next.js 16, React 19, Astro, Vue 3, TypeScript, Tailwind CSS 4, Three.js, Keystatic CMS
+                n8n, AI Agents, Machine Learning, AI, OCR, LINE Chatbot, WhatsApp &amp; Facebook API, Gemini / Groq
               </p>
             </div>
             <div className="rounded-2xl border border-cyan-900/50 bg-[#061526]/60 p-5">
-              <h3 className="text-sm font-semibold text-cyan-50">Backend &amp; Data</h3>
+              <h3 className="text-sm font-semibold text-cyan-50">Web &amp; Backend</h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                Go (Chi), Node.js, Express, Python, PostgreSQL, Supabase, Docker, Railway, Caddy
+                React, Next.js 16, Express.js, Laravel Framework, Python, Go (Chi), Astro, Vue 3, TypeScript
               </p>
             </div>
             <div className="rounded-2xl border border-cyan-900/50 bg-[#061526]/60 p-5">
-              <h3 className="text-sm font-semibold text-cyan-50">AI &amp; Automation</h3>
+              <h3 className="text-sm font-semibold text-cyan-50">Data &amp; Infrastructure</h3>
               <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                n8n Workflows, Gemini API, Groq AI, LINE / WhatsApp / Facebook API, Playwright Audit
+                MySQL, PostgreSQL, Supabase, Docker, Linux, Caddy, Railway, REST API Integration
+              </p>
+            </div>
+            <div className="rounded-2xl border border-cyan-900/50 bg-[#061526]/60 p-5">
+              <h3 className="text-sm font-semibold text-cyan-50">IoT &amp; Connected Systems</h3>
+              <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                MQTT, Node-RED, Wokwi, IoT Prototyping &amp; Sensor-to-Cloud Automation
               </p>
             </div>
           </div>

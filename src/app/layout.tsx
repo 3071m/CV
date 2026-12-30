@@ -13,9 +13,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Dev Portfolio — Full-Stack, AI & n8n Automation",
+  title: "Dev Portfolio — AI Automation & Software Solutions",
   description:
-    "Curated showcase of production websites, CRM platforms, AI tools, and n8n automation workflows.",
+    "AI Automation & Software Solutions Developer with 2+ years of experience building n8n workflows, AI agents, API integrations, chatbots, OCR, databases, and web applications.",
 };
 
 export default function RootLayout({

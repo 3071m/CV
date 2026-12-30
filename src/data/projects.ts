@@ -230,10 +230,10 @@ export const PROJECTS: ProjectItem[] = [
 ];
 
 export const STATS = [
+  { label: "n8n & Automation Experience", value: "2+ yrs" },
   { label: "Web & App Projects", value: "7+" },
   { label: "Connected n8n Workflows", value: "35" },
   { label: "n8n Library Blueprints", value: "33" },
-  { label: "Core Stack", value: "TS / Go / Py" },
 ];
 
 export interface WorkflowGroup {
