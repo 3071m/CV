@@ -1,5 +1,5 @@
 import PortfolioClient from "@/components/PortfolioClient";
-import { STATS } from "@/data/projects";
+import { N8N_LIBRARY, STATS } from "@/data/projects";
 
 export default function Home() {
   return (
@@ -69,6 +69,44 @@ export default function Home() {
 
         {/* Filterable Projects */}
         <PortfolioClient />
+
+        {/* Full n8n Workflow Library (33 Workflows) */}
+        <section id="workflows" className="border-t border-zinc-800/80 py-16">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
+              n8n Automation Catalog
+            </p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-100">
+              All 33 n8n Workflow Projects
+            </h2>
+          </div>
+
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {N8N_LIBRARY.map((group) => (
+              <div
+                key={group.category}
+                className="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5"
+              >
+                <div className="flex items-center justify-between gap-2 border-b border-zinc-800/80 pb-3">
+                  <h3 className="text-sm font-semibold text-zinc-100">
+                    {group.category}
+                  </h3>
+                  <span className="rounded-full bg-zinc-800 px-2 py-0.5 font-mono text-[11px] text-zinc-300">
+                    {group.count}
+                  </span>
+                </div>
+                <ul className="mt-3 space-y-1.5 text-xs text-zinc-400">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-zinc-600" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* Tech Stack Overview */}
         <section id="stack" className="border-t border-zinc-800/80 py-16">

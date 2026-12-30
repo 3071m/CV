@@ -196,7 +196,91 @@ export const PROJECTS: ProjectItem[] = [
 
 export const STATS = [
   { label: "Web & App Projects", value: "7+" },
-  { label: "n8n Workflows (19 Active)", value: "35" },
+  { label: "Connected n8n Workflows", value: "35" },
+  { label: "n8n Library Workflows", value: "33" },
   { label: "Core Stack", value: "TS / Go / Py" },
-  { label: "Focus", value: "Full-Stack & AI" },
+];
+
+export interface WorkflowGroup {
+  category: string;
+  count: number;
+  items: string[];
+}
+
+export const N8N_LIBRARY: WorkflowGroup[] = [
+  {
+    category: "Content & AI Media",
+    count: 13,
+    items: [
+      "AI Image Generator from Form",
+      "Automated Product Image Generator from Sheets",
+      "Multi-Scene Product Promo Video Generator",
+      "Veo Product Video Generator (KIE Veo)",
+      "AI UGC Product Video Generator",
+      "Unified AI Image & Video Hub",
+      "Automated Social Media Post Queue",
+      "AI E-Book Generator",
+      "AI News & RSS Summarizer",
+      "Facebook Content & Posting Manager",
+      "AI SEO Article Generator",
+      "Automated Podcast Video Production",
+      "AI Prompt Generator & Optimizer",
+    ],
+  },
+  {
+    category: "Chatbots & Messaging",
+    count: 6,
+    items: [
+      "Telegram Voice/Video Transcription & Reply Bot",
+      "Facebook Messenger AI Chatbot",
+      "Facebook & LINE Contractor Chatbot",
+      "LINE Game Top-Up Shop Chatbot",
+      "LINE Translation & Note-Taking Assistant",
+      "Website Summarizer & Q&A Bot",
+    ],
+  },
+  {
+    category: "CRM, Payments & Real Estate",
+    count: 3,
+    items: [
+      "Facebook Payment Slip Verification",
+      "Knowledge-Base Sales Assistant",
+      "Real Estate Lead Intake & Customer Manager",
+    ],
+  },
+  {
+    category: "E-Commerce & Operations",
+    count: 3,
+    items: [
+      "Product & Variant Categorization",
+      "Automated Product Data Manager",
+      "Automated Shipping Invoice Processor",
+    ],
+  },
+  {
+    category: "Email & Document AI",
+    count: 3,
+    items: [
+      "AI Gmail Categorization & Automation",
+      "Email RAG Search & Q&A",
+      "Google Drive File Summarizer",
+    ],
+  },
+  {
+    category: "Security & Monitoring",
+    count: 3,
+    items: [
+      "LINE Threat Intelligence Chatbot",
+      "Alert Triage & IP Enrichment",
+      "Wazuh Security Alert Analyzer",
+    ],
+  },
+  {
+    category: "R&D / Experiments",
+    count: 2,
+    items: [
+      "Fal AI Video Experiment",
+      "Product Video Generation Prototype",
+    ],
+  },
 ];
