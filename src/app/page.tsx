@@ -1,69 +1,139 @@
-import Image from "next/image";
+import PortfolioClient from "@/components/PortfolioClient";
+import { STATS } from "@/data/projects";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      <div className="mx-auto max-w-5xl px-6 py-10 sm:py-16">
+        {/* Header / Nav */}
+        <header className="flex items-center justify-between border-b border-zinc-800/80 pb-6">
+          <a href="#" className="font-mono text-sm font-semibold tracking-tight text-zinc-100">
+            dev.portfolio
+          </a>
+          <nav className="flex items-center gap-5 text-xs text-zinc-400">
+            <a href="#projects" className="transition hover:text-zinc-100">
+              Projects
+            </a>
+            <a href="#stack" className="transition hover:text-zinc-100">
+              Stack
+            </a>
+            <a href="#contact" className="transition hover:text-zinc-100">
+              Contact
+            </a>
+          </nav>
+        </header>
+
+        {/* Hero */}
+        <section className="py-16 sm:py-20">
+          <div className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/60 px-3 py-1 text-xs text-zinc-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            Full-Stack Developer &amp; Automation Builder
+          </div>
+
+          <h1 className="mt-6 max-w-3xl text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+            สร้างเว็บไซต์, ระบบ CRM, AI Tools และ Automation ที่ใช้งานได้จริง
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+            รวมผลงานด้านการพัฒนา Full-Stack Web Applications ด้วย Next.js / Go / Python
+            ควบคู่กับการเชื่อมต่อ AI และ Workflow Automation บน n8n เพื่อลดงานซ้ำและเพิ่มความเร็วให้ธุรกิจ
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#projects"
+              className="rounded-full bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-950 transition hover:bg-white"
+            >
+              ดูผลงานทั้งหมด
+            </a>
+            <a
+              href="#contact"
+              className="rounded-full border border-zinc-800 px-5 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-zinc-600 hover:text-white"
+            >
+              ติดต่อพูดคุย
+            </a>
+          </div>
+        </section>
+
+        {/* Stats */}
+        <section className="grid grid-cols-2 gap-4 border-y border-zinc-800/80 py-8 sm:grid-cols-4">
+          {STATS.map((stat) => (
+            <div key={stat.label}>
+              <p className="text-2xl font-semibold tracking-tight text-white">
+                {stat.value}
+              </p>
+              <p className="mt-1 text-xs text-zinc-500">{stat.label}</p>
+            </div>
+          ))}
+        </section>
+
+        {/* Filterable Projects */}
+        <PortfolioClient />
+
+        {/* Tech Stack Overview */}
+        <section id="stack" className="border-t border-zinc-800/80 py-16">
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-zinc-500">
+            Capabilities
+          </p>
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-100">
+            เทคโนโลยีหลักที่ใช้
+          </h2>
+
+          <div className="mt-8 grid gap-5 sm:grid-cols-3">
+            <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5">
+              <h3 className="text-sm font-semibold text-zinc-100">Frontend &amp; Web</h3>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                Next.js 16, React 19, Astro, Vue 3, TypeScript, Tailwind CSS 4, Three.js, Keystatic CMS
+              </p>
+            </div>
+            <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5">
+              <h3 className="text-sm font-semibold text-zinc-100">Backend &amp; Data</h3>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                Go (Chi), Node.js, Express, Python, PostgreSQL, Supabase, Docker, Railway, Caddy
+              </p>
+            </div>
+            <div className="rounded-2xl border border-zinc-800/80 bg-zinc-900/40 p-5">
+              <h3 className="text-sm font-semibold text-zinc-100">AI &amp; Automation</h3>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                n8n Workflows, Gemini API, Groq AI, LINE / WhatsApp / Facebook API, Playwright Audit
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact / Footer */}
+        <footer
+          id="contact"
+          className="flex flex-col items-start justify-between gap-4 border-t border-zinc-800/80 pt-10 pb-6 sm:flex-row sm:items-center"
+        >
+          <div>
+            <h2 className="text-lg font-semibold text-white">ติดต่อ</h2>
+            <p className="mt-1 text-xs text-zinc-400">
+              แก้ไขลิงก์ GitHub / อีเมล / LINE ของคุณได้ที่{" "}
+              <code className="rounded bg-zinc-800 px-1.5 py-0.5 text-zinc-300">
+                src/app/page.tsx
+              </code>
+            </p>
+          </div>
+
+          <div className="flex flex-wrap gap-3 text-xs">
+            <a
+              href="https://github.com/3071m"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-zinc-800 px-4 py-2 text-zinc-300 transition hover:border-zinc-600 hover:text-white"
+            >
+              GitHub
+            </a>
+            <a
+              href="mailto:hello@example.com"
+              className="rounded-full border border-zinc-800 px-4 py-2 text-zinc-300 transition hover:border-zinc-600 hover:text-white"
+            >
+              Email
+            </a>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
